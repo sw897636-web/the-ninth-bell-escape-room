@@ -28,14 +28,14 @@ export function bindKeyboard(handlers) {
       if (event.key === "Tab") { handlers.ringFocusNext(event.shiftKey); event.preventDefault(); return; }
       if (event.key === "Enter") { handlers.ringTry(); event.preventDefault(); return; }
     }
-    if (overlay) return;
-    if (/^[1-5]$/.test(event.key)) {
-      handlers.selectSlot(Number(event.key) - 1);
+    if (event.key === "h" || event.key === "H") {
+      handlers.takeHint();
       event.preventDefault();
       return;
     }
-    if (event.key === "h" || event.key === "H") {
-      handlers.takeHint();
+    if (overlay) return;
+    if (/^[1-5]$/.test(event.key)) {
+      handlers.selectSlot(Number(event.key) - 1);
       event.preventDefault();
     }
   });
