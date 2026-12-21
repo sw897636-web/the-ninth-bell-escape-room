@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ninth Bell — a tidekeeper's escape room</title>
+<meta name="description" content="One locked gauge room, three locks, and a tide that will not wait. A complete escape room game in a single frame.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="title-block">
+      <h1 id="game-title">THE NINTH BELL</h1>
+      <p id="game-subtitle">a tidekeeper's escape room &middot; one room &middot; three locks</p>
+    </div>
+    <div id="lock-status" aria-label="Lock status">
+      <div class="lock-chip" id="chip-drawer"><span class="chip-icon chip-brass"></span><span class="chip-name">I &middot; Brass drawer</span><span class="chip-state">sealed</span></div>
+      <div class="lock-chip" id="chip-cabinet"><span class="chip-icon chip-iron"></span><span class="chip-name">II &middot; Iron cabinet</span><span class="chip-state">sealed</span></div>
+      <div class="lock-chip" id="chip-door"><span class="chip-icon chip-rust"></span><span class="chip-name">III &middot; Tide door</span><span class="chip-state">sealed</span></div>
+    </div>
+    <div id="top-tools">
+      <div id="clock-readout" title="Time in the room">00:00</div>
+      <button id="hint-button" type="button" disabled title="A hint unlocks once the room has stalled">Hint &#128274;</button>
+      <button id="sound-button" type="button" title="Toggle sound">Sound on</button>
+      <button id="restart-button" type="button" title="Start the room again">Restart</button>
+    </div>
+  </header>
+
+  <main id="stage-row">
+    <section id="room-stage" aria-label="The gauge room">
+      <div id="room-svg-holder"></div>
+      <div id="hotspot-label" hidden></div>
+      <div id="toast" hidden></div>
+
+      <div class="overlay" id="overlay-chart" hidden>
+        <div class="overlay-card chart-card">
+          <h2>Morning tide chart</h2>
+          <div id="chart-closeup"></div>
+          <p class="overlay-note" id="chart-note">Three soundings are pinned in amber, left to right.</p>
+          <button class="overlay-close" type="button" data-close>Step back <kbd>Esc</kbd></button>
+        </div>
+      </div>
+
+      <div class="overlay" id="overlay-dial" hidden>
+        <div class="overlay-card">
+          <h2>Brass drawer &mdash; three dials</h2>
+          <p class="overlay-note">Click a dial to turn it. The drawer keeps the morning soundings.</p>
+          <div id="dial-row"></div>
+          <div class="overlay-actions">
+            <button id="dial-try" type="button" class="primary-action">Try the drawer</button>
+            <button class="overlay-close" type="button" data-close>Step back <kbd>Esc</kbd></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay" id="overlay-keypad" hidden>
+        <div class="overlay-card">
+          <h2>Iron cabinet &mdash; keypad</h2>
+          <p class="overlay-note">Four digits. Something in this room remembers them in the dark.</p>
+          <div id="keypad-display" aria-label="Keypad entry">&middot;&middot;&middot;&middot;</div>
+          <div id="keypad-grid"></div>
+          <div class="overlay-actions">
+            <button id="keypad-clear" type="button">Clear</button>
+            <button class="overlay-close" type="button" data-close>Step back <kbd>Esc</kbd></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay" id="overlay-rings" hidden>
+        <div class="overlay-card">
+          <h2>Tide door &mdash; three rings</h2>
+          <p class="overlay-note" id="rings-note">Each ring turns through the harbour marks. Set them in the order the room taught you, then use the key.</p>
+          <div id="ring-row"></div>
+          <div class="overlay-actions">
+            <button id="rings-try" type="button" class="primary-action">Turn the key</button>
+            <button class="overlay-close" type="button" data-close>Step back <kbd>Esc</kbd></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay" id="overlay-ending" hidden>
+        <div class="overlay-card ending-card">
+          <h2>The ninth bell</h2>
+          <div id="ending-text"></div>
+          <div id="ending-stats"></div>
+          <button id="play-again" type="button" class="primary-action">Play again</button>
+        </div>
+      </div>
+    </section>
+
+    <aside id="side-panel">
+      <section id="objective-box">
+        <h2>Objective</h2>
+        <p id="objective-text">Get out of the gauge room before the tide turns.</p>
+      </section>
+      <section id="journal-box">
+        <h2>Keeper's journal</h2>
+        <ol id="journal-list"></ol>
+      </section>
+      <section id="log-box">
+        <h2>Room notes</h2>
+        <p id="room-log">The door shut behind you with a sound like a held breath.</p>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="inventory-bar">
+    <div id="inventory-label">Inventory</div>
+    <div id="inventory-slots"></div>
+    <div id="selected-item-text">Click the room to look closer. Keys <kbd>1</kbd>&ndash;<kbd>5</kbd> pick an item, <kbd>H</kbd> asks for a hint once it unlocks, <kbd>Esc</kbd> steps back.</div>
+  </footer>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
